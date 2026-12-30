@@ -24,7 +24,7 @@ The database volume survives a normal shutdown. To reset **only this project's d
 
 ## What it does
 
-- Browse and filter four sample events; select up to six seats.
+- Browse and filter twelve sample events; select up to six seats.
 - Hold a seat selection for five minutes; release it or confirm a simulated order.
 - Resolve competing reservations in PostgreSQL; repeated checkout returns the same order.
 - Show updated inventory with SignalR notifications and polling as a fallback.

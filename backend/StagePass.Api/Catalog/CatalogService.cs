@@ -10,7 +10,7 @@ public record SummaryView(long EventId, string Title, int Capacity, int Sold, lo
 
 public sealed class CatalogService(TicketDb db, IDistributedCache cache, ILogger<CatalogService> logger)
 {
-    private const string Key = "events:v1";
+    private const string Key = "events:v2";
     public async Task<EventView[]> Events(CancellationToken ct)
     {
         try
