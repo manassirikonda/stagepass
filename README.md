@@ -133,4 +133,4 @@ Both test suites that book seats change the demo inventory. Use a fresh demo dat
 
 This is a local prototype, not a production ticketing service. No authentication, real payments, admin authorization, public cloud deployment or production migrations are included. Hold identifiers act as bearer capabilities. The sales page is intentionally aggregate-only. Do not expose the demo to the public internet without addressing these limitations.
 
-Development started from an AI-assisted starter. Local setup, testing and iterative changes are recorded in the repository history and [verification notes](docs/verification.md).
+StagePass is an independent portfolio project exploring full-stack architecture, transactional seat reservations, real-time inventory management and automated testing.

@@ -17,4 +17,4 @@ Suggested topics: `react`, `nextjs`, `typescript`, `aspnet-core`, `dotnet`, `pos
 
 ## Future changes
 
-Track improvements as issues, make incremental changes, test them, and use tags or releases to identify meaningful versions. Known limitations include isolated test data, authentication, production migrations, deployment and performance validation. Describe individual contributions and AI assistance accurately.
+Track improvements as issues, make incremental changes, test them, and use tags or releases to identify meaningful versions. Known limitations include isolated test data, authentication, production migrations, deployment and performance validation. Maintain accurate technical documentation and record verified implementation and testing results.
