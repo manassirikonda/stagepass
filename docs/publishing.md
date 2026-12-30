@@ -1,9 +1,20 @@
-# Publish the repository
+# Repository maintenance and publication
 
-1. Extract the archive to a folder such as `C:\GitHub\stagepass-ticketing`. Open the folder containing `compose.yaml` in VS Code.
-2. Run the app and verify its booking flow. Review the source and make meaningful changes you understand. Keep the verification document current.
-3. In GitHub Desktop choose File > Add Local Repository and select the project root. If it is not a Git repository, use the offered create-repository option for that existing folder. Do not initialize an unrelated nested folder.
-4. Confirm the Git author and GitHub no-reply email. Inspect every staged file, especially config, local screenshots and generated files. Never commit credentials, database dumps or local environment files.
-5. Commit with an accurate message such as `Add initial .NET ticketing prototype`. Publish privately first if you want to check CI before making it public. Once satisfied, change repository visibility on GitHub or publish publicly directly.
-6. Name the repository `stagepass-ticketing`. Description: `Event ticketing demo with React, ASP.NET Core, PostgreSQL and transactional seat reservations.` Suggested topics: `react`, `typescript`, `aspnet-core`, `dotnet`, `postgresql`, `redis`, `signalr`, `docker`.
-7. Pin the repository on your profile after verifying it. Describe your own contributions accurately; do not imply this independent demo was built for a past employer or that all of the code was independently authored without assistance.
+Repository name: `stagepass`. The project is an independent local ticketing demo using fictional events and simulated payments.
+
+## Before publishing or releasing
+
+1. Review source changes, the tracked file list and commit history for credentials, personal data, database dumps and generated files. The Compose password is a local demonstration default, not a production secret.
+2. Build locally and run the relevant regression tests. Record actual results in [verification notes](verification.md). Do not report hosted CI results before they are observed.
+3. Retain the npm lockfile when generated and review dependency audit findings. Review licensing before inviting reuse.
+4. Add actual application screenshots if useful, excluding browser account details, local personal paths and credentials.
+5. Commit meaningful changes with accurate descriptions. Preserve genuine commit history and timestamps.
+6. Publish privately for an initial hosted CI check if desired, then review the Actions results before making the repository public. Do not expose the running local demo to the internet.
+
+Suggested repository description: Full-stack event ticketing demo with React, ASP.NET Core, PostgreSQL and transactional seat reservations.
+
+Suggested topics: `react`, `nextjs`, `typescript`, `aspnet-core`, `dotnet`, `postgresql`, `redis`, `signalr`, `docker`, `playwright`.
+
+## Future changes
+
+Track improvements as issues, make incremental changes, test them, and use tags or releases to identify meaningful versions. Known limitations include isolated test data, authentication, production migrations, deployment and performance validation. Describe individual contributions and AI assistance accurately.
