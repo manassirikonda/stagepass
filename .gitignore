@@ -1,0 +1,15 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+bin/
+obj/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

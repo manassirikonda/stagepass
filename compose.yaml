@@ -1,0 +1,38 @@
+name: stagepass-dotnet
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: stagepass
+      POSTGRES_USER: stagepass
+      POSTGRES_PASSWORD: stagepass-local
+    volumes: ["stagepass-net-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stagepass -d stagepass"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      ConnectionStrings__Postgres: Host=postgres;Database=stagepass;Username=stagepass;Password=stagepass-local
+      ConnectionStrings__Redis: redis:6379,abortConnect=false,connectTimeout=2000,syncTimeout=2000
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  frontend:
+    build:
+      context: ./frontend
+      args: {API_ORIGIN: "http://backend:8080"}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [backend]
+volumes:
+  stagepass-net-data:

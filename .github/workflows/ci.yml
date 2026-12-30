@@ -1,0 +1,34 @@
+name: Checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: dotnet test backend/StagePass.Tests/StagePass.Tests.csproj --configuration Release
+      - run: npm install
+        working-directory: frontend
+      - run: npm run typecheck
+        working-directory: frontend
+      - run: docker compose up --build -d
+      - name: Wait for API and frontend
+        run: |
+          for url in http://localhost:8080/health http://localhost:3000; do
+            for i in $(seq 1 60); do curl --fail --silent "$url" >/dev/null && break; sleep 3; done
+            curl --fail --silent "$url" >/dev/null
+          done
+      - run: node tests/smoke.mjs
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run test:e2e
+        working-directory: frontend
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down -v
